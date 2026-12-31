@@ -32,7 +32,7 @@ function open(id){uid=id;LS.setItem(UID,id);document.body.classList.remove('gate
   setInterval(()=>document.hidden||sync(),20000);addEventListener('online',sync);addEventListener('offline',()=>pill());addEventListener('visibilitychange',()=>document.hidden||sync());
   addEventListener('storage',e=>{if(e.key==SK())tell();if(e.key==UID&&e.newValue!=uid)location.reload()})}
 let mode='in';
-const G={in:['Sign in','Use the same account on every device.','Sign in'],up:['Create an account','Your progress is saved to this account.','Create account'],new:['Choose a new password','Use at least 8 characters.','Save password']};
+const G={in:['Hey, red haired fox','Use the same account on every device.','Sign in'],up:['Welcome, light rainbow','Your progress is saved to this account.','Create account'],new:['Choose a new password','Use at least 8 characters.','Save password']};
 function gate(m,note=''){mode=m;document.body.classList.add('gated');const g=G[m];
   $('gt').textContent=g[0];$('gp').textContent=g[1];$('gb').textContent=g[2];$('gn').textContent=note;$('gn').className=note?'warn':'';
   $('gel').hidden=m=='new';$('gmail').required=m!='new';$('gpass').autocomplete=m=='in'?'current-password':'new-password';$('gpass').value='';$('gsw').textContent=m=='in'?'Create an account':m=='up'?'I already have an account':'Cancel';$('gfo').hidden=m!='in'}
